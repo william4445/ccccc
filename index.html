@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docentes Conectados — WebQuest</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #5B3DE8;
+    --purple-light: #8B6FF0;
+    --purple-pale: #EDE9FD;
+    --teal: #0FA884;
+    --teal-pale: #D6F5EE;
+    --amber: #E8900A;
+    --amber-pale: #FEF3DC;
+    --coral: #E8503A;
+    --coral-pale: #FDEAE7;
+    --blue: #1A6FD4;
+    --blue-pale: #E3EFFC;
+    --green: #2A8C4A;
+    --green-pale: #E2F5E9;
+    --ink: #0F0B1E;
+    --ink-soft: #3D3558;
+    --ink-muted: #7B7499;
+    --surface: #FAFAF8;
+    --white: #FFFFFF;
+    --border: rgba(91, 61, 232, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--purple);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover {
+    color: var(--purple);
+    background: var(--purple-pale);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding-top: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-right {
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: var(--teal);
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    background: var(--amber);
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--purple-pale);
+    color: var(--purple);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--purple);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.5;transform:scale(0.8)}
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.2rem;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--purple); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--purple-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--purple);
+    border: 1.5px solid var(--purple);
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--purple-pale); transform: translateY(-1px); }
+
+  /* Floating cards in hero-right */
+  .floating-cards {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    max-width: 340px;
+    position: relative;
+    z-index: 2;
+  }
+  .f-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    color: white;
+    backdrop-filter: blur(8px);
+    animation: fadeUp 0.5s ease both;
+  }
+  .f-card:nth-child(1){animation-delay:0.2s}
+  .f-card:nth-child(2){animation-delay:0.35s; margin-left:2rem;}
+  .f-card:nth-child(3){animation-delay:0.5s; margin-left:1rem;}
+  .f-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .f-card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .f-card-sub { font-size: 0.78rem; opacity: 0.75; font-weight: 300; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MAIN CONTENT */
+  main { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+
+  /* SECTION WRAPPER */
+  .section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .section-label-bar {
+    width: 24px; height: 2px;
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-lead {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 640px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  /* COMPETENCIAS */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .comp-card {
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .comp-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .comp-card.digital { background: var(--purple-pale); }
+  .comp-card.digital::before { background: var(--purple); }
+  .comp-card.aprender { background: var(--teal-pale); }
+  .comp-card.aprender::before { background: var(--teal); }
+
+  .comp-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0.18;
+  }
+  .digital .comp-number { color: var(--purple); }
+  .aprender .comp-number { color: var(--teal); }
+
+  .comp-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  .digital .comp-name { color: var(--purple); }
+  .aprender .comp-name { color: var(--teal); }
+
+  .comp-body { font-size: 0.88rem; line-height: 1.75; color: var(--ink-soft); }
+
+  .comp-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+  .digital .comp-tag { background: var(--purple); color: white; }
+  .aprender .comp-tag { background: var(--teal); color: white; }
+
+  /* PROCESO STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 28px; top: 56px; bottom: 56px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--purple), var(--teal));
+    opacity: 0.2;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    position: relative;
+  }
+  .step-icon {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .step-content { padding-top: 0.5rem; }
+  .step-week {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.3rem;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .step-body { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.75; }
+
+  .step-activities {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .activity {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .activity-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .ubicuidad-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--amber);
+    font-weight: 500;
+    background: var(--amber-pale);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  /* RECURSOS */
+  .recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .recurso-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    background: white;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .recurso-card:hover { border-color: var(--purple); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,61,232,0.1); }
+  .recurso-icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+  .recurso-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .recurso-desc { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.5; }
+  .recurso-badge {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+  }
+
+  /* EVALUACION */
+  .rubrica {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+  }
+  .rubrica th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid var(--purple);
+    color: var(--ink);
+  }
+  .rubrica td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .rubrica tr:last-child td { border-bottom: none; }
+  .rubrica .highlight { background: var(--purple-pale); }
+  .rubrica .highlight td { color: var(--purple); font-weight: 500; }
+  .nivel-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .nivel-basico { background: #F3F4F6; color: #6B7280; }
+  .nivel-medio { background: var(--purple-pale); color: var(--purple); }
+  .nivel-avanzado { background: var(--teal-pale); color: var(--teal); }
+
+  /* CONCLUSION */
+  .conclusion-block {
+    background: var(--purple);
+    border-radius: 20px;
+    padding: 3.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  .conclusion-block::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: var(--teal);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .conclusion-block::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 60px;
+    width: 180px; height: 180px;
+    background: var(--amber);
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .conclusion-block blockquote {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.85;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    opacity: 0.92;
+  }
+  .conclusion-final {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .recursos-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 480px) {
+    .recursos-grid { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    main { padding: 0 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">📡 Docentes Conectados</div>
+  <ul class="nav-links">
+    <li><a href="#intro">Introducción</a></li>
+    <li><a href="#tarea">Tarea</a></li>
+    <li><a href="#competencias">Competencias</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#recursos">Recursos</a></li>
+    <li><a href="#evaluacion">Evaluación</a></li>
+    <li><a href="#conclusion">Conclusión</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="intro">
+  <div class="hero-left">
+    <div class="badge"><span class="badge-dot"></span>WebQuest · Nivel Diversificado</div>
+    <h1>Docentes <span>Conectados</span></h1>
+    <p class="hero-desc">
+      Una propuesta de actualización en competencias digitales aprovechando la <strong>ubicuidad</strong>: aprende en cualquier lugar, a cualquier hora, desde cualquier dispositivo.
+    </p>
+
+  </div>
+  <div class="hero-right">
+    <div class="floating-cards">
+      <div class="f-card">
+        <div class="f-card-icon">📱</div>
+        <div class="f-card-title">Aprendizaje ubicuo</div>
+        <div class="f-card-sub">Desde tu teléfono, en cualquier momento</div>
+      </div>
+      <div class="f-card">
+        <div class="f-card-icon">🇪🇺</div>
+        <div class="f-card-title">Marco Europeo de Competencias</div>
+        <div class="f-card-sub">Competencia digital + Aprender a aprender</div>
+      </div>
+      <div class="f-card">
+        <div class="f-card-icon">🎯</div>
+        <div class="f-card-title">Meta: nivel intermedio</div>
+        <div class="f-card-sub">4 semanas · recursos gratuitos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- TAREA -->
+  <section class="section" id="tarea">
+    <div class="section-label">
+      <div class="section-label-bar" style="background:var(--purple)"></div>
+      Sección 1
+    </div>
+    <h2 class="section-title">¿Cuál es tu misión?</h2>
+    <p class="section-lead">Al completar esta propuesta de actualización, cada docente participante habrá transformado su relación con las herramientas digitales y con su propio proceso de aprendizaje.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+      <div style="background:var(--purple-pale);border-radius:12px;padding:1.5rem;">
+        <div style="font-size:1.8rem;margin-bottom:0.5rem;">🛠️</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;color:var(--purple);margin-bottom:0.4rem;">Herramientas reales</div>
+        <div style="font-size:0.83rem;color:var(--ink-soft);line-height:1.6;">Usar al menos 2 herramientas digitales en tu práctica cotidiana: Canva y Google Forms.</div>
+      </div>
+      <div style="background:var(--teal-pale);border-radius:12px;padding:1.5rem;">
+        <div style="font-size:1.8rem;margin-bottom:0.5rem;">🧠</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;color:var(--teal);margin-bottom:0.4rem;">Aprendizaje autónomo</div>
+        <div style="font-size:0.83rem;color:var(--ink-soft);line-height:1.6;">Estrategias para seguir actualizándote sin depender de talleres externos o instituciones.</div>
+      </div>
+      <div style="background:var(--amber-pale);border-radius:12px;padding:1.5rem;">
+        <div style="font-size:1.8rem;margin-bottom:0.5rem;">📊</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;color:var(--amber);margin-bottom:0.4rem;">Nivel intermedio</div>
+        <div style="font-size:0.83rem;color:var(--ink-soft);line-height:1.6;">Alcanzar el nivel intermedio en las dos competencias del Marco Europeo seleccionadas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCIAS -->
+  <section class="section" id="competencias">
+    <div class="section-label">
+      <div class="section-label-bar" style="background:var(--teal)"></div>
+      Sección 2
+    </div>
+    <h2 class="section-title">Competencias seleccionadas</h2>
+    <p class="section-lead">Del Marco de Referencia Europeo para el aprendizaje permanente, se identificaron estas dos competencias como las de mayor brecha y mayor impacto potencial en el plantel.</p>
+
+    <div class="comp-grid">
+      <div class="comp-card digital">
+        <div class="comp-number">01</div>
+        <div class="comp-name">Competencia digital</div>
+        <div class="comp-body">
+          <strong>Deficiencias observadas:</strong> Los docentes usan herramientas digitales solo para comunicación administrativa básica (WhatsApp para avisos, correo para circulares). El uso pedagógico de la tecnología —diseñar materiales, aplicar evaluaciones en línea, gestionar plataformas— es mínimo o inexistente, frecuentemente por inseguridad ante herramientas nuevas y falta de acompañamiento.<br><br>
+          <strong>Ventajas al alcanzar nivel intermedio:</strong> El docente puede diseñar materiales visuales con Canva, crear evaluaciones con Google Forms, gestionar Google Classroom y comunicar con claridad a través de canales digitales. Esto impacta directamente la motivación del estudiante y la eficiencia del aprendizaje.
+        </div>
+        <div class="comp-tag">Marco Europeo — Clave 5</div>
+      </div>
+
+      <div class="comp-card aprender">
+        <div class="comp-number">02</div>
+        <div class="comp-name">Aprender a aprender</div>
+        <div class="comp-body">
+          <strong>Deficiencias observadas:</strong> Muchos docentes esperan que la actualización llegue desde afuera —un taller del Ministerio, una capacitación impuesta— sin estrategias propias de aprendizaje autónomo. No saben cómo buscar información confiable en línea, filtrar tutoriales de YouTube ni organizarse para aprender en los espacios libres de su jornada.<br><br>
+          <strong>Ventajas al alcanzar nivel intermedio:</strong> El docente se convierte en aprendiz permanente, capaz de autogestionar su actualización sin depender de instituciones externas. Esto es lo que la ubicuidad hace posible: aprender en el camino al trabajo, entre clases, en 15 minutos desde el celular.
+        </div>
+        <div class="comp-tag">Marco Europeo — Clave 5</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section" id="proceso">
+    <div class="section-label">
+      <div class="section-label-bar" style="background:var(--amber)"></div>
+      Sección 3
+    </div>
+    <h2 class="section-title">Tu ruta de actualización</h2>
+    <p class="section-lead">Cuatro fases diseñadas para realizarse desde el teléfono o computadora, en cualquier momento del día, sin costo y sin salir del plantel.</p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-icon" style="background:var(--purple-pale);">🔍</div>
+        <div class="step-content">
+          <div class="step-week">Semana 1 · ~30 minutos total</div>
+          <div class="step-title">Fase 1 — Diagnóstico personal</div>
+          <div class="step-body">Antes de avanzar, necesitas saber desde dónde partes. Este autodiagnóstico es privado y honesto.</div>
+          <div class="step-activities">
+            <div class="activity"><div class="activity-dot" style="background:var(--purple)"></div>Completa el autodiagnóstico DigComp en línea (disponible desde celular)</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--purple)"></div>Anota en Google Keep: ¿qué herramientas usas hoy? ¿cuáles te generan inseguridad?</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--purple)"></div>Define tu herramienta prioritaria para empezar (recomendada: Canva)</div>
+          </div>
+          <div class="ubicuidad-tag">⚡ Puedes hacerlo en el bus o en recreo</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon" style="background:var(--teal-pale);">🎓</div>
+        <div class="step-content">
+          <div class="step-week">Semanas 2 y 3 · 15–20 minutos diarios</div>
+          <div class="step-title">Fase 2 — Microcapacitación digital</div>
+          <div class="step-body">Aprendizaje por microcontenidos: pequeñas dosis diarias que acumulan competencia real.</div>
+          <div class="step-activities">
+            <div class="activity"><div class="activity-dot" style="background:var(--teal)"></div><strong>Lunes:</strong> Tutorial introductorio en YouTube ("Canva para docentes principiantes") · 15 min</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--teal)"></div><strong>Martes:</strong> Crear tu primera presentación de clase en Canva · 20 min</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--teal)"></div><strong>Miércoles:</strong> Explorar plantillas educativas en Canva · 15 min</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--teal)"></div><strong>Jueves:</strong> Crear un recurso real para tu materia · 20 min</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--teal)"></div><strong>Viernes:</strong> Compartir en el grupo de WhatsApp del equipo y recibir retroalimentación · 10 min</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--teal)"></div><strong>Semana 3:</strong> Repetir el proceso con Google Forms para evaluación digital</div>
+          </div>
+          <div class="ubicuidad-tag">⚡ Desde cualquier dispositivo, sin instalaciones</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon" style="background:var(--amber-pale);">👥</div>
+        <div class="step-content">
+          <div class="step-week">Semanas 3 y 4</div>
+          <div class="step-title">Fase 3 — Comunidad de práctica ubicua</div>
+          <div class="step-body">El aprendizaje se consolida cuando se comparte. Esta fase convierte al grupo docente en una red de apoyo mutuo.</div>
+          <div class="step-activities">
+            <div class="activity"><div class="activity-dot" style="background:var(--amber)"></div>Únete al grupo de WhatsApp del equipo docente creado para esta propuesta</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--amber)"></div>Cada docente comparte UNA cosa aprendida y UNA dificultad por semana</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--amber)"></div>El asesor responde con un video de menos de 2 minutos grabado con el celular</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--amber)"></div>Se construye un Padlet colectivo donde cada docente pega su recurso digital creado</div>
+          </div>
+          <div class="ubicuidad-tag">⚡ WhatsApp + Padlet · acceso total desde móvil</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon" style="background:var(--blue-pale);">🧠</div>
+        <div class="step-content">
+          <div class="step-week">Semana 4</div>
+          <div class="step-title">Fase 4 — Aprender a aprender</div>
+          <div class="step-body">Esta fase fortalece la metacognición: la capacidad de gestionar el propio aprendizaje de forma permanente.</div>
+          <div class="step-activities">
+            <div class="activity"><div class="activity-dot" style="background:var(--blue)"></div>Ver video "Cómo aprender cualquier cosa de forma eficiente" (YouTube, subtítulos en español)</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--blue)"></div>Escribir en Google Docs 3 respuestas: ¿qué estrategia probarás? ¿cuándo tienes 15 min libres? ¿qué herramienta quieres dominar el próximo mes?</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--blue)"></div>Compartir el documento con el asesor pedagógico</div>
+          </div>
+          <div class="ubicuidad-tag">⚡ Google Docs funciona sin internet (modo offline)</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon" style="background:var(--green-pale);">🎯</div>
+        <div class="step-content">
+          <div class="step-week">Cierre del proceso</div>
+          <div class="step-title">Fase 5 — Demostración de competencia</div>
+          <div class="step-body">Elige una de las siguientes opciones para evidenciar tu avance:</div>
+          <div class="step-activities">
+            <div class="activity"><div class="activity-dot" style="background:var(--green)"></div>Graba un video de 3–5 min enseñando algo con una herramienta digital que no usabas antes</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--green)"></div>Presenta a colegas un recurso educativo digital que creaste durante el proceso</div>
+            <div class="activity"><div class="activity-dot" style="background:var(--green)"></div>Crea un formulario de evaluación en Google Forms para una de tus asignaturas</div>
+          </div>
+          <div class="ubicuidad-tag">⚡ Grabación desde celular es válida y suficiente</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section class="section" id="recursos">
+    <div class="section-label">
+      <div class="section-label-bar" style="background:var(--coral)"></div>
+      Sección 4
+    </div>
+    <h2 class="section-title">Tu caja de herramientas</h2>
+    <p class="section-lead">Todos los recursos son gratuitos, accesibles desde celular y sin necesidad de instalación compleja. La ubicuidad depende de herramientas que funcionen en cualquier contexto.</p>
+
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.04em;color:var(--purple);margin-bottom:0.75rem;text-transform:uppercase;">Para competencia digital</div>
+    <div class="recursos-grid">
+      <a href="https://www.canva.com/education/" target="_blank" class="recurso-card">
+        <div class="recurso-icon">🎨</div>
+        <div class="recurso-name">Canva para Educación</div>
+        <div class="recurso-desc">Diseña presentaciones, infografías y materiales visuales sin experiencia previa.</div>
+        <div class="recurso-badge" style="background:var(--green-pale);color:var(--green);">Gratis para docentes</div>
+      </a>
+      <a href="https://edu.google.com" target="_blank" class="recurso-card">
+        <div class="recurso-icon">📚</div>
+        <div class="recurso-name">Google Workspace Edu</div>
+        <div class="recurso-desc">Classroom, Forms, Docs, Slides. El ecosistema completo para gestionar clases.</div>
+        <div class="recurso-badge" style="background:var(--green-pale);color:var(--green);">Gratis</div>
+      </a>
+      <a href="https://padlet.com" target="_blank" class="recurso-card">
+        <div class="recurso-icon">📌</div>
+        <div class="recurso-name">Padlet</div>
+        <div class="recurso-desc">Muros colaborativos digitales. Ideal para la comunidad de práctica del grupo.</div>
+        <div class="recurso-badge" style="background:var(--amber-pale);color:var(--amber);">Plan básico gratis</div>
+      </a>
+      <a href="https://wakelet.com" target="_blank" class="recurso-card">
+        <div class="recurso-icon">🗂️</div>
+        <div class="recurso-name">Wakelet</div>
+        <div class="recurso-desc">Curación y organización de recursos digitales para compartir con estudiantes.</div>
+        <div class="recurso-badge" style="background:var(--green-pale);color:var(--green);">Gratis</div>
+      </a>
+      <a href="https://www.youtube.com" target="_blank" class="recurso-card">
+        <div class="recurso-icon">▶️</div>
+        <div class="recurso-name">YouTube EDU</div>
+        <div class="recurso-desc">Tutoriales pedagógicos en español. Busca "Canva para docentes" o "Google Classroom tutorial".</div>
+        <div class="recurso-badge" style="background:var(--green-pale);color:var(--green);">Gratis</div>
+      </a>
+      <a href="https://keep.google.com" target="_blank" class="recurso-card">
+        <div class="recurso-icon">📝</div>
+        <div class="recurso-name">Google Keep</div>
+        <div class="recurso-desc">Notas de aprendizaje desde el celular, disponibles offline. Ideal para capturar ideas.</div>
+        <div class="recurso-badge" style="background:var(--green-pale);color:var(--green);">Gratis</div>
+      </a>
+    </div>
+
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.04em;color:var(--teal);margin-bottom:0.75rem;text-transform:uppercase;margin-top:2rem;">Para aprender a aprender</div>
+    <div class="recursos-grid">
+      <a href="https://www.coursera.org/learn/learning-how-to-learn" target="_blank" class="recurso-card">
+        <div class="recurso-icon">🧠</div>
+        <div class="recurso-name">Learning How to Learn</div>
+        <div class="recurso-desc">Curso en Coursera con subtítulos en español. Gratis en modalidad auditoría.</div>
+        <div class="recurso-badge" style="background:var(--green-pale);color:var(--green);">Gratis (auditoría)</div>
+      </a>
+      <a href="https://digcomp.digital-competence.eu" target="_blank" class="recurso-card">
+        <div class="recurso-icon">📊</div>
+        <div class="recurso-name">DigComp Self-Assessment</div>
+        <div class="recurso-desc">Diagnóstico oficial del Marco Europeo de competencia digital. Referencia base de esta propuesta.</div>
+        <div class="recurso-badge" style="background:var(--purple-pale);color:var(--purple);">Marco Europeo oficial</div>
+      </a>
+      <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32018H0604" target="_blank" class="recurso-card">
+        <div class="recurso-icon">🇪🇺</div>
+        <div class="recurso-name">Marco de Referencia Europeo</div>
+        <div class="recurso-desc">Documento completo "Competencias clave para el aprendizaje permanente" (2018).</div>
+        <div class="recurso-badge" style="background:var(--blue-pale);color:var(--blue);">Documento oficial</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- EVALUACION -->
+  <section class="section" id="evaluacion">
+    <div class="section-label">
+      <div class="section-label-bar" style="background:var(--blue)"></div>
+      Sección 5
+    </div>
+    <h2 class="section-title">¿Cómo sabrás que avanzaste?</h2>
+    <p class="section-lead">La evaluación es descriptiva y orientada al crecimiento. El objetivo es alcanzar el nivel intermedio, no la perfección. La evidencia mínima es un recurso digital creado + reflexión escrita.</p>
+
+    <div style="overflow-x:auto;">
+    <table class="rubrica">
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th><span class="nivel-badge nivel-basico">Básico</span></th>
+          <th><span class="nivel-badge nivel-medio">Intermedio ← meta</span></th>
+          <th><span class="nivel-badge nivel-avanzado">Avanzado</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Uso de herramientas digitales</strong></td>
+          <td>Usa solo correo y WhatsApp para fines administrativos</td>
+          <td>Diseña materiales con Canva o Slides para sus clases</td>
+          <td>Integra múltiples plataformas en su práctica cotidiana</td>
+        </tr>
+        <tr>
+          <td><strong>Evaluación digital</strong></td>
+          <td>No utiliza recursos digitales para evaluar</td>
+          <td>Crea formularios básicos de evaluación en Google Forms</td>
+          <td>Diseña evaluaciones con retroalimentación automática</td>
+        </tr>
+        <tr>
+          <td><strong>Comunicación digital</strong></td>
+          <td>Comunicación unidireccional con estudiantes</td>
+          <td>Crea espacios de interacción digital básicos</td>
+          <td>Gestiona una comunidad de aprendizaje en línea</td>
+        </tr>
+        <tr>
+          <td><strong>Aprendizaje autónomo</strong></td>
+          <td>Espera capacitaciones externas para actualizarse</td>
+          <td>Busca y aplica tutoriales en línea por cuenta propia</td>
+          <td>Comparte lo aprendido y lidera aprendizaje entre colegas</td>
+        </tr>
+        <tr>
+          <td><strong>Reflexión metacognitiva</strong></td>
+          <td>No identifica sus propias brechas de aprendizaje</td>
+          <td>Identifica brechas y planifica cómo cerrarlas</td>
+          <td>Ajusta constantemente su estrategia de aprendizaje</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div style="background:var(--purple-pale);border-radius:12px;padding:1.5rem;margin-top:1.5rem;border-left:4px solid var(--purple);">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--purple);margin-bottom:0.5rem;">📎 Evidencia mínima requerida</div>
+      <div style="font-size:0.88rem;color:var(--ink-soft);line-height:1.75;">
+        Un recurso digital creado durante el proceso (presentación en Canva, formulario en Google Forms o video grabado con celular) <strong>más</strong> la reflexión escrita en Google Docs respondiendo las 3 preguntas de la Fase 4.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="section" id="conclusion">
+    <div class="section-label">
+      <div class="section-label-bar" style="background:var(--green)"></div>
+      Sección 6
+    </div>
+    <h2 class="section-title">Conclusión</h2>
+    <p class="section-lead">Más que una propuesta técnica, esta WebQuest es una invitación a cambiar la actitud frente al aprendizaje propio.</p>
+
+    <div class="conclusion-block">
+      <blockquote>
+        "La ubicuidad no es una tecnología: es una actitud. Es decidir que el aprendizaje no espera a que alguien organice un taller. Está en tu bolsillo, en ese video de 10 minutos mientras tomas tu café, en el intercambio con un colega por WhatsApp.
+        <br><br>
+        Como docentes del nivel diversificado, formamos a jóvenes que ya viven en un mundo digital. Nuestra responsabilidad —y nuestra oportunidad— es aprender junto a ellos, con las mismas herramientas que ellos usan, pero con la dirección pedagógica que solo nosotros podemos dar."
+      </blockquote>
+      <div class="conclusion-final">El cambio no empieza en el Ministerio.<br>Empieza hoy, desde tu celular. 📱</div>
+    </div>
+
+    <div style="margin-top:2rem;padding:1.5rem;background:white;border:1px solid var(--border);border-radius:12px;font-size:0.85rem;color:var(--ink-muted);line-height:1.75;">
+      <strong style="color:var(--ink);font-family:'Syne',sans-serif;">Referencia principal:</strong> Comisión Europea. (2018). <em>Competencias clave para el aprendizaje permanente — Marco de Referencia Europeo.</em> Recomendación del Consejo de 22 de mayo de 2018. Diario Oficial de la Unión Europea. <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32018H0604" style="color:var(--purple);" target="_blank">Enlace oficial</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Docentes Conectados — WebQuest</strong> &nbsp;·&nbsp; Propuesta individual de actualización en competencias digitales &nbsp;·&nbsp; Nivel Diversificado &nbsp;·&nbsp; Guatemala
+  <br><br>
+  Compartido con <strong>kjuarez@fahusac.edu.gt</strong> como lector &nbsp;·&nbsp; Elaborado con base en el Marco Europeo de Competencias Clave 2018
+</footer>
+
+</body>
+</html>
